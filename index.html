@@ -100,22 +100,13 @@
         }
 
         /* Hero Text */
-        h1 {
-            font-size: 5rem;
-            font-weight: 700;
-            letter-spacing: -2px;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, #fff 0%, #a5a5a5 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            line-height: 1;
-        }
-
-        .gradient-text {
-            background: linear-gradient(90deg, #ff00cc, #3333ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: inline-block;
+        #particleText {
+            width: 100%;
+            max-width: 500px;
+            height: 200px;
+            margin: 0 auto 1rem auto;
+            display: block;
+            cursor: crosshair;
         }
 
         p {
@@ -197,7 +188,7 @@
 
         /* Responsive */
         @media (max-width: 600px) {
-            h1 { font-size: 3.5rem; }
+            #particleText { height: 150px; }
             .container { padding: 2.5rem; }
         }
     </style>
@@ -208,7 +199,7 @@
 
     <div class="container">
         <div class="badge">ANTIGRAVITY DESIGN SYSTEM</div>
-        <h1>HELLO<br><span class="gradient-text">WORLD</span></h1>
+        <canvas id="particleText" width="500" height="200"></canvas>
         <p>The next generation of creative coding</p>
         <a href="#" class="btn" id="explore-btn">EXPLORE THE FUTURE</a>
     </div>
@@ -244,6 +235,128 @@
             btn.textContent = "ALREADY THERE";
             btn.style.background = "linear-gradient(90deg, #ff00cc, #3333ff)";
             btn.style.color = "#fff";
+        });
+
+        // Particle logic
+        const canvas = document.getElementById('particleText');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        
+        let particles = [];
+        let pMouse = { x: null, y: null, radius: 80, clicked: false };
+        
+        canvas.addEventListener('mousemove', function(e) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            pMouse.x = (e.clientX - rect.left) * scaleX;
+            pMouse.y = (e.clientY - rect.top) * scaleY;
+        });
+        canvas.addEventListener('mousedown', function() { pMouse.clicked = true; });
+        window.addEventListener('mouseup', function() { pMouse.clicked = false; });
+        canvas.addEventListener('mouseleave', function() {
+            pMouse.x = null;
+            pMouse.y = null;
+            pMouse.clicked = false;
+        });
+        
+        class Particle {
+            constructor(x, y, color) {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.baseX = x;
+                this.baseY = y;
+                this.size = 2;
+                this.density = (Math.random() * 30) + 1;
+                this.color = color;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.closePath();
+                ctx.fill();
+            }
+            update() {
+                let dx = pMouse.x - this.x;
+                let dy = pMouse.y - this.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+                let forceDirectionX = dx / distance;
+                let forceDirectionY = dy / distance;
+                let maxDistance = pMouse.radius;
+                let force = (maxDistance - distance) / maxDistance;
+                let directionX = forceDirectionX * force * this.density;
+                let directionY = forceDirectionY * force * this.density;
+                
+                if (pMouse.x != null && distance < pMouse.radius) {
+                    if (pMouse.clicked) {
+                        this.x -= directionX * 5;
+                        this.y -= directionY * 5;
+                    } else {
+                        this.x -= directionX * 2;
+                        this.y -= directionY * 2;
+                    }
+                } else {
+                    if (this.x !== this.baseX) {
+                        let dx = this.x - this.baseX;
+                        this.x -= dx / 15;
+                    }
+                    if (this.y !== this.baseY) {
+                        let dy = this.y - this.baseY;
+                        this.y -= dy / 15;
+                    }
+                }
+            }
+        }
+        
+        function initParticles() {
+            particles = [];
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 70px Outfit';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            // Draw HELLO
+            let gradient1 = ctx.createLinearGradient(0, 0, canvas.width, 0);
+            gradient1.addColorStop(0, '#ffffff');
+            gradient1.addColorStop(1, '#a5a5a5');
+            ctx.fillStyle = gradient1;
+            ctx.fillText('HELLO', canvas.width/2, canvas.height/2 - 40);
+            
+            // Draw WORLD
+            let gradient2 = ctx.createLinearGradient(0, 0, canvas.width, 0);
+            gradient2.addColorStop(0, '#ff00cc');
+            gradient2.addColorStop(1, '#3333ff');
+            ctx.fillStyle = gradient2;
+            ctx.fillText('WORLD', canvas.width/2, canvas.height/2 + 40);
+            
+            const textData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let y = 0, y2 = textData.height; y < y2; y += 3) {
+                for (let x = 0, x2 = textData.width; x < x2; x += 3) {
+                    if (textData.data[(y * 4 * textData.width) + (x * 4) + 3] > 128) {
+                        let r = textData.data[(y * 4 * textData.width) + (x * 4)];
+                        let g = textData.data[(y * 4 * textData.width) + (x * 4) + 1];
+                        let b = textData.data[(y * 4 * textData.width) + (x * 4) + 2];
+                        let color = `rgb(${r},${g},${b})`;
+                        particles.push(new Particle(x, y, color));
+                    }
+                }
+            }
+        }
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].draw();
+                particles[i].update();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        
+        document.fonts.ready.then(() => {
+            initParticles();
+            animateParticles();
         });
     </script>
 </body>

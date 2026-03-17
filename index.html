@@ -6,69 +6,69 @@
     <title>Hello World | Premium Experience</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #833ab4;
-            --secondary: #fd1d1d;
-            --accent: #fcb045;
-            --bg-dark: #0a0a0c;
-            --glass: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --text-main: #ffffff;
-            --text-dim: rgba(255, 255, 255, 0.6);
+            --primary: #ffb7b2;
+            --secondary: #ff9a9e;
+            --accent: #fecfef;
+            --bg-light: #fff0f5;
+            --glass: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 183, 178, 0.5);
+            --text-main: #6b4c5a;
+            --text-dim: #9e7f8e;
+            --sanrio-blue: #bfe6ff;
+            --sanrio-yellow: #fff3b0;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Nunito', sans-serif;
         }
 
         body {
-            background-color: var(--bg-dark);
+            background-color: var(--bg-light);
             color: var(--text-main);
             height: 100vh;
             overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
+            background-image: radial-gradient(var(--glass-border) 2px, transparent 2px);
+            background-size: 30px 30px;
         }
 
-        /* Animated Mesh Gradient Background */
+        /* Animated Pastel Gradient Background */
         .bg-mesh {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: -1;
+            z-index: -2;
             background: 
-                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
-                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
-                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%), 
-                radial-gradient(at 0% 50%, hsla(263,49%,20%,1) 0, transparent 50%), 
-                radial-gradient(at 100% 50%, hsla(174,49%,20%,1) 0, transparent 50%), 
-                radial-gradient(at 0% 100%, hsla(253,16%,7%,1) 0, transparent 50%), 
-                radial-gradient(at 50% 100%, hsla(224,39%,30%,1) 0, transparent 50%), 
-                radial-gradient(at 100% 100%, hsla(339,49%,30%,1) 0, transparent 50%);
-            filter: blur(80px);
-            opacity: 0.8;
-            animation: pulse 15s ease infinite alternate;
+                radial-gradient(circle at 10% 20%, rgba(255, 183, 178, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 90% 10%, rgba(191, 230, 255, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(255, 243, 176, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 90%, rgba(254, 207, 239, 0.4) 0%, transparent 50%);
+            filter: blur(40px);
+            animation: float-bg 20s infinite alternate ease-in-out;
         }
 
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            100% { transform: scale(1.1); }
+        @keyframes float-bg {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.1) translate(20px, -20px); }
+            100% { transform: scale(1) translate(-20px, 20px); }
         }
 
         /* Mouse Follower Glow */
         #cursor-glow {
             position: fixed;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(131, 58, 180, 0.15) 0%, transparent 70%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 183, 178, 0.4) 0%, transparent 70%);
             pointer-events: none;
             z-index: -1;
             transform: translate(-50%, -50%);
@@ -78,64 +78,66 @@
         /* Container */
         .container {
             text-align: center;
-            padding: 4rem;
-            border-radius: 40px;
+            padding: 3rem;
+            border-radius: 50px;
             background: var(--glass);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            max-width: 600px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 3px solid #fff;
+            box-shadow: 0 20px 40px rgba(255, 183, 178, 0.3), inset 0 0 20px rgba(255,255,255,0.8);
+            max-width: 650px;
             width: 90%;
             transform: translateY(20px);
             opacity: 0;
-            animation: fadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: bounceIn 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            position: relative;
         }
 
-        @keyframes fadeInUp {
+        @keyframes bounceIn {
             to {
                 transform: translateY(0);
                 opacity: 1;
             }
         }
 
-        /* Hero Text */
+        /* Hero Text Canvas */
         #particleText {
             width: 100%;
             max-width: 500px;
             height: 200px;
             margin: 0 auto 1rem auto;
             display: block;
-            cursor: crosshair;
+            cursor: pointer;
         }
 
         p {
-            font-size: 1.1rem;
-            color: var(--text-dim);
-            font-weight: 300;
-            letter-spacing: 1px;
-            margin-bottom: 2.5rem;
-            text-transform: uppercase;
+            font-size: 1.2rem;
+            color: var(--text-main);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 2rem;
         }
 
         /* Decorative Elements */
         .badge {
             display: inline-block;
-            padding: 0.5rem 1.2rem;
+            padding: 0.6rem 1.5rem;
             border-radius: 100px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--glass-border);
-            font-size: 0.8rem;
-            font-weight: 400;
-            color: var(--text-dim);
-            margin-bottom: 2rem;
+            background: #fff;
+            border: 2px dashed var(--primary);
+            font-size: 0.9rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
             transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 183, 178, 0.2);
         }
 
         .badge:hover {
-            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(-5deg) scale(1.05);
+            background: var(--primary);
             color: #fff;
-            border-color: rgba(255, 255, 255, 0.3);
+            border-color: #fff;
             cursor: default;
         }
 
@@ -143,56 +145,66 @@
         .btn {
             position: relative;
             padding: 1rem 2.5rem;
-            background: #fff;
-            color: #000;
-            border: none;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            color: #fff;
+            border: 3px solid #fff;
             border-radius: 100px;
-            font-weight: 600;
-            font-size: 1rem;
+            font-weight: 900;
+            font-size: 1.1rem;
             cursor: pointer;
             overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
             text-decoration: none;
             display: inline-block;
+            box-shadow: 0 10px 20px rgba(255, 154, 158, 0.4);
         }
 
         .btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 25px rgba(255, 154, 158, 0.6);
         }
 
         .btn::after {
-            content: '';
+            content: '🎀';
             position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-            transition: 0.5s;
+            top: 50%;
+            left: -30px;
+            transform: translateY(-50%);
+            transition: 0.4s;
+            opacity: 0;
+        }
+        .btn::before {
+            content: '🎀';
+            position: absolute;
+            top: 50%;
+            right: -30px;
+            transform: translateY(-50%);
+            transition: 0.4s;
+            opacity: 0;
         }
 
-        .btn:hover::after {
-            left: 100%;
-        }
+        .btn:hover::after { left: 15px; opacity: 1; }
+        .btn:hover::before { right: 15px; opacity: 1; }
+        .btn:hover span { padding: 0 25px; }
+        .btn span { transition: 0.4s; }
 
         /* Footer info */
         .footer {
             position: fixed;
             bottom: 2rem;
-            font-size: 0.85rem;
-            color: var(--text-dim);
-            letter-spacing: 1px;
-            opacity: 0.8;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            font-weight: 700;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 5px;
-            background: rgba(0, 0, 0, 0.2);
-            padding: 1rem 2rem;
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
+            gap: 8px;
+            background: var(--glass);
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            border: 2px solid #fff;
+            box-shadow: 0 10px 20px rgba(255, 183, 178, 0.2);
+            z-index: 10;
         }
         
         .footer-item {
@@ -201,10 +213,27 @@
             gap: 8px;
         }
 
+        /* Floating Sanrio Icons */
+        .floating-icon {
+            position: fixed;
+            font-size: 3rem;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+            z-index: 0;
+            filter: drop-shadow(0 5px 15px rgba(255,183,178,0.5));
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
         /* Responsive */
         @media (max-width: 600px) {
             #particleText { height: 150px; }
-            .container { padding: 2.5rem; }
+            .container { padding: 2rem; }
+            .floating-icon { font-size: 2rem; }
         }
     </style>
 </head>
@@ -212,11 +241,19 @@
     <div id="cursor-glow"></div>
     <div class="bg-mesh"></div>
 
+    <!-- Floating Cute Emojis replacing actual images for robust rendering -->
+    <div class="floating-icon" style="top: 15%; left: 15%; animation-delay: 0s;">🎀</div>
+    <div class="floating-icon" style="top: 20%; right: 15%; animation-delay: 1s;">🐰</div>
+    <div class="floating-icon" style="bottom: 25%; left: 10%; animation-delay: 2s;">🍮</div>
+    <div class="floating-icon" style="bottom: 30%; right: 10%; animation-delay: 3s;">☁️</div>
+    <div class="floating-icon" style="top: 50%; left: 5%; animation-delay: 1.5s;">🍓</div>
+    <div class="floating-icon" style="top: 60%; right: 8%; animation-delay: 2.5s;">🌸</div>
+
     <div class="container">
-        <div class="badge">ANTIGRAVITY DESIGN SYSTEM</div>
+        <div class="badge">🌸 SANRIO KAWAII STYLE 🌸</div>
         <canvas id="particleText" width="500" height="200"></canvas>
-        <p>The next generation of creative coding</p>
-        <a href="#" class="btn" id="explore-btn">EXPLORE THE FUTURE</a>
+        <p>A super cute world just for you!</p>
+        <a href="#" class="btn" id="explore-btn"><span>PLAY WITH ME</span></a>
     </div>
 
     <div class="footer">
@@ -250,9 +287,10 @@
         const btn = document.getElementById('explore-btn');
         btn.addEventListener('click', (e) => {
             e.preventDefault();
-            btn.textContent = "ALREADY THERE";
-            btn.style.background = "linear-gradient(90deg, #ff00cc, #3333ff)";
-            btn.style.color = "#fff";
+            btn.querySelector('span').textContent = "YAY! 💕";
+            btn.style.background = "#fff";
+            btn.style.color = "#ff9a9e";
+            btn.style.border = "3px solid #ff9a9e";
         });
 
         // Particle logic
@@ -329,35 +367,31 @@
         function initParticles() {
             particles = [];
             ctx.fillStyle = 'white';
-            ctx.font = 'bold 70px Outfit';
+            ctx.font = '900 70px Nunito';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             
             // Draw HELLO
-            let gradient1 = ctx.createLinearGradient(0, 0, canvas.width, 0);
-            gradient1.addColorStop(0, '#ffffff');
-            gradient1.addColorStop(1, '#a5a5a5');
-            ctx.fillStyle = gradient1;
+            ctx.fillStyle = '#ff9a9e'; // Pink
             ctx.fillText('HELLO', canvas.width/2, canvas.height/2 - 40);
             
             // Draw WORLD
-            let gradient2 = ctx.createLinearGradient(0, 0, canvas.width, 0);
-            gradient2.addColorStop(0, '#ff00cc');
-            gradient2.addColorStop(1, '#3333ff');
-            ctx.fillStyle = gradient2;
+            ctx.fillStyle = '#bfe6ff'; // Light Blue
             ctx.fillText('WORLD', canvas.width/2, canvas.height/2 + 40);
             
             const textData = ctx.getImageData(0, 0, canvas.width, canvas.height);
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             
-            for (let y = 0, y2 = textData.height; y < y2; y += 3) {
-                for (let x = 0, x2 = textData.width; x < x2; x += 3) {
+            // Cute Pastel Color Palette for particles
+            const pastelColors = ['#ff9a9e', '#fecfef', '#bfe6ff', '#fff3b0', '#ffb7b2'];
+            
+            for (let y = 0, y2 = textData.height; y < y2; y += 4) {
+                for (let x = 0, x2 = textData.width; x < x2; x += 4) {
                     if (textData.data[(y * 4 * textData.width) + (x * 4) + 3] > 128) {
-                        let r = textData.data[(y * 4 * textData.width) + (x * 4)];
-                        let g = textData.data[(y * 4 * textData.width) + (x * 4) + 1];
-                        let b = textData.data[(y * 4 * textData.width) + (x * 4) + 2];
-                        let color = `rgb(${r},${g},${b})`;
-                        particles.push(new Particle(x, y, color));
+                        let randomColor = pastelColors[Math.floor(Math.random() * pastelColors.length)];
+                        let p = new Particle(x, y, randomColor);
+                        p.size = Math.random() * 3 + 2; // Slightly larger, cute rounded particles
+                        particles.push(p);
                     }
                 }
             }
